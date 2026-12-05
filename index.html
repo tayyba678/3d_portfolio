@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tayyba Aftab · Software & Flutter Developer & AI/ML</title>
+<style>
+  :root{--a:#ff7a45;--b:#7c5cff;--bg:#0b0b10;--fg:#f4f1ea;--mut:#9a98a3}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:'Segoe UI',system-ui,sans-serif;overflow-x:hidden}
+  #bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+  .blob{position:fixed;border-radius:50%;filter:blur(120px);opacity:.18;z-index:0;pointer-events:none}
+  .b1{width:480px;height:480px;background:var(--a);top:-120px;left:-120px}
+  .b2{width:520px;height:520px;background:var(--b);bottom:-160px;right:-140px}
+  #glow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:0;
+        background:radial-gradient(circle,#ff7a4528,transparent 65%);transform:translate(-50%,-50%)}
+  #bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--a),var(--b));z-index:20}
+  nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;
+      padding:18px 5vw;backdrop-filter:blur(10px);background:#0b0b1080}
+  nav b{letter-spacing:.2em;font-size:.8rem}
+  nav a{color:var(--fg);text-decoration:none;margin-left:20px;font-size:.72rem;letter-spacing:.15em;
+        text-transform:uppercase;opacity:.7;transition:.2s}
+  nav a:hover{opacity:1;color:var(--a)}
+  section{position:relative;z-index:1;padding:110px 8vw 50px}
+  #home{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+  .hi{color:var(--a);letter-spacing:.3em;font-size:.85rem;margin-bottom:14px;text-transform:uppercase}
+  h1{font-size:clamp(2.6rem,9vw,7.5rem);line-height:1;font-weight:800;letter-spacing:-.03em}
+  .ltr{display:inline-block;transition:transform .25s cubic-bezier(.3,1.6,.5,1),color .2s;cursor:default}
+  .ltr:hover{transform:translateY(-18px) rotate(-8deg);color:var(--a)}
+  .sub{margin-top:18px;font-size:clamp(1rem,2vw,1.5rem);color:var(--mut)}
+  .sub em{color:var(--a);font-style:normal}
+  .typed{border-right:2px solid var(--a);padding-right:4px}
+  .btns{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn{padding:12px 26px;border:1px solid var(--a);color:var(--fg);text-decoration:none;border-radius:40px;
+       font-size:.85rem;letter-spacing:.1em;transition:.25s}
+  .btn:hover,.btn.fill{background:var(--a);color:#000}
+  .num{color:var(--a);font-size:.9rem;letter-spacing:.2em;margin-bottom:8px}
+  h2{font-size:clamp(1.6rem,4vw,3rem);margin-bottom:30px;letter-spacing:.2em;text-transform:uppercase;font-weight:300}
+  h2 span{color:var(--a)}
+  p.lead{max-width:680px;line-height:1.8;color:#cfcdd6;font-size:1.1rem}
+  .stats{display:flex;gap:40px;margin-top:30px;flex-wrap:wrap}
+  .stats b{display:block;font-size:2.6rem;color:var(--a)}
+  .stats div{color:var(--mut);font-size:.85rem}
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px}
+  .tl{border-left:2px solid #ffffff22;padding-left:24px;margin-bottom:26px;position:relative}
+  .tl:before{content:'';position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--a)}
+  .tl h3{font-size:1.1rem}.tl small{color:var(--a)}
+  .tl p{margin-top:8px;color:#cfcdd6;line-height:1.7;font-size:.95rem}
+  .grp{color:var(--mut);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;margin:22px 0 12px}
+  .bar{margin-bottom:16px}
+  .bar div.t{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:6px}
+  .bar div.l{height:6px;background:#ffffff14;border-radius:6px;overflow:hidden}
+  .bar div.l i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b));
+               border-radius:6px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+  .marq{overflow:hidden;margin:50px -8vw 0;border-block:1px solid #ffffff18;padding:18px 0}
+  .marq div{display:flex;gap:50px;width:max-content;animation:mq 28s linear infinite}
+  .marq span{font-size:1.5rem;font-weight:700;color:#ffffff40;white-space:nowrap;transition:.2s}
+  .marq span:hover{color:var(--a)}
+  @keyframes mq{to{transform:translateX(-50%)}}
+  .tabs{display:flex;gap:10px;margin-bottom:28px;flex-wrap:wrap}
+  .tab{padding:8px 20px;border-radius:30px;border:1px solid #ffffff2a;background:none;color:var(--fg);
+       cursor:pointer;font-size:.8rem;letter-spacing:.1em;transition:.2s}
+  .tab.on,.tab:hover{background:var(--a);color:#000;border-color:var(--a)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px;perspective:1000px}
+  .card{background:linear-gradient(145deg,#ffffff12,#ffffff05);border:1px solid #ffffff1f;border-radius:18px;
+        padding:26px;transition:transform .15s ease-out,border-color .3s,opacity .3s;transform-style:preserve-3d}
+  .card:hover{border-color:var(--a)}
+  .card .ic{font-size:1.8rem;margin-bottom:10px;transform:translateZ(40px)}
+  .card h3{font-size:1.15rem;margin-bottom:8px;transform:translateZ(30px)}
+  .card p{color:#bdbbc6;font-size:.92rem;line-height:1.6;transform:translateZ(15px)}
+  .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px;transform:translateZ(25px)}
+  .tags i{font-style:normal;font-size:.7rem;padding:4px 10px;border-radius:20px;background:#ff7a4522;color:var(--a)}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{padding:10px 18px;border-radius:30px;background:#ffffff0d;border:1px solid #ffffff22;font-size:.9rem;transition:.2s}
+  .chip:hover{background:var(--a);color:#000;transform:translateY(-4px) scale(1.06)}
+  .contact a{display:block;font-size:clamp(1.2rem,3.5vw,2.4rem);color:var(--fg);text-decoration:none;
+             margin:10px 0;transition:.25s;width:fit-content}
+  .contact a:hover{color:var(--a);transform:translateX(14px)}
+  footer{position:relative;z-index:1;text-align:center;padding:40px;color:var(--mut);font-size:.8rem}
+  .rv{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.8,.2,1)}
+  .rv.on{opacity:1;transform:none}
+  @media(max-width:700px){nav a{margin-left:10px;font-size:.6rem}nav a:nth-child(n+6){display:none}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="blob b1"></div><div class="blob b2"></div><div id="glow"></div><div id="bar"></div>
+
+<nav>
+  <b>TAYYBA</b>
+  <div><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#services">Services</a>
+       <a href="#work">Work</a><a href="#contact">Contact</a></div>
+</nav>
+
+<section id="home">
+  <div class="hi">Hello, I'm</div>
+  <h1 id="name">Tayyba Aftab</h1>
+  <p class="sub">I build <em id="typed" class="typed"></em></p>
+  <p class="sub" style="font-size:1rem">CS Student @ UET Lahore · Flutter Intern @ PITB</p>
+  <div class="btns">
+    <a class="btn fill" href="#work">See my work</a>
+    <a class="btn" href="./RESUME.pdf">Download CV</a>
+    <a class="btn" href="#contact">Hire me</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="num rv">01</div><h2 class="rv">About <span>me</span></h2>
+  <p class="lead rv">CS student at UET Lahore (CGPA 3.60) building cross-platform apps with Flutter and
+    computer-vision systems with Python. I recently completed a Flutter internship at the Punjab
+    Information Technology Board, working on REST APIs, Firebase and Riverpod.</p>
+  <div class="stats rv">
+    <div><b data-n="6">0</b>Semesters done</div>
+    <div><b data-n="12">0</b>More than 12 Projects</div>
+    <div><b data-n="4">0</b>More than 4 Certifications</div>
+    <div><b data-n="2">0</b>Months at PITB</div>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="num rv">02</div><h2 class="rv">My <span>journey</span></h2>
+  <div class="two">
+    <div class="rv">
+      <div class="grp">Experience</div>
+      <div class="tl"><h3>Flutter Development Intern · PITB</h3><small>Aug 2026 – Oct 2026</small>
+        <p>Built Flutter apps from Figma designs, integrated REST APIs and Firebase, and managed state with Riverpod.</p></div>
+    </div>
+    <div class="rv">
+      <div class="grp">Education</div>
+      <div class="tl"><h3>BS Computer Science · UET Lahore</h3><small>2023 – 2027 · CGPA 3.60</small>
+        <p>Completed 6 semesters.</p></div>
+      <div class="tl"><h3>ICS (Physics) · Punjab Group of Colleges</h3><small>2021 – 2023 · 89%</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="num rv">03</div><h2 class="rv">Tech <span>stack</span></h2>
+  <div class="two">
+    <div class="rv" id="bars"></div>
+    <div class="rv" id="skillbox"></div>
+  </div>
+  <div class="marq"><div id="marq"></div></div>
+</section>
+
+<section id="services">
+  <div class="num rv">04</div><h2 class="rv">What I <span>do</span></h2>
+  <div class="grid" id="services-grid"></div>
+</section>
+
+<section id="work">
+  <div class="num rv">05</div><h2 class="rv">Selected <span>work</span></h2>
+  <div class="tabs rv" id="tabs"></div>
+  <div class="grid" id="projects"></div>
+</section>
+
+<section id="extra">
+  <div class="num rv">06</div><h2 class="rv">Certs & <span>achievements</span></h2>
+  <div class="two">
+    <div class="rv"><div class="grp">Certifications</div>
+      <div class="chips" id="certs"></div></div>
+    <div class="rv"><div class="grp">Achievements</div>
+      <div class="chips" id="awards"></div></div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="num rv">07</div><h2 class="rv">Let's <span>talk</span></h2>
+  <a class="rv" href="mailto:tayybat678@gmail.com">tayybat678@gmail.com</a>
+  <a class="rv" href="tel:+923080489121">+92 308 0489121</a>
+  <a class="rv" href="https://github.com/tayyba678" target="_blank">GitHub ↗</a>
+  <a class="rv" href="https://www.linkedin.com/in/tayyba-aftab-5b5202328" target="_blank">LinkedIn ↗</a>
+</section>
+<footer>© 2026 Tayyba Aftab · Lahore, Pakistan</footer>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+/* ---------- 1. CONTENT (edit this part only) ---------- */
+const typedWords = ['Flutter apps','AI / ML systems','clean mobile UIs','real-time Firebase apps'];
+const bars = [['Flutter / Dart',85],['Firebase / Firestore',80],['Riverpod & REST APIs',78],
+              ['Python',80],['AI / Computer Vision',72],['Figma / UI',70]];   // adjust to be honest
+const skills = {
+  'Flutter & Mobile': ['Flutter','Dart','Riverpod','REST APIs','Responsive UI'],
+  'Backend & Data': ['Firebase Auth','Firestore','Realtime DB','SQLite (Drift)','MongoDB','SQL'],
+  'AI / ML': ['YOLOv8','EfficientNet','MobileNetV2','ResNet50','k-NN'],
+  'Web & Tools': ['MERN','Node.js','Flask','Streamlit','Git / GitHub','Figma']
+};
+const marquee = ['Flutter','Dart','Firebase','Riverpod','Python','YOLOv8','Node.js','MongoDB','Figma','Git','SQL','C++'];
+const services = [
+  ['📱','Flutter App Development','Cross-platform apps with Firebase, REST APIs and Riverpod, built from Figma designs.'],
+  ['🧠','AI & Computer Vision','Detection, classification and segmentation systems, plus recommendation engines.'],
+  ['✉️','Automation & AI Tools','Email assistants, summarisation and workflow automation with LLMs.'],
+  ['🎨','UI / UX Design','Clean interfaces and prototypes designed in Figma and Canva.'],
+  ['🗄️','Backend & Databases','Firestore, SQL, MongoDB and custom graph-database systems.'],
+  ['🛡️','Security & Utility Tools','GUI tools for port scanning, DNS lookup and system utilities.']
+];
+const projects = [
+  {c:'Flutter',t:'Zia Crockery Store',d:'Store management app with sales dashboard, billing, payment tracking, PDF generation and real-time customer, product and category management.',g:['Flutter','Firestore','PDF']},
+  {c:'Flutter',t:'Food Delivery App',d:'Login/signup via REST API, authentication, form validation and category filtering, with Riverpod state management.',g:['Flutter','Riverpod','REST API']},
+  {c:'Flutter',t:'UniMatch',d:'Preference-based profile matching with Firebase auth and one-to-one real-time chat with history.',g:['Flutter','Firebase']},
+  {c:'Flutter',t:'Fashion App',d:'Responsive mobile interface and reusable widgets built from a Figma design.',g:['Flutter','Figma']},
+  {c:'AI/ML',t:'Email Assistant',d:'AI email management for Gmail and Outlook: summaries, classification, action items, follow-ups and calendar.',g:['Python','Groq','Graph API']},
+  {c:'AI/ML',t:'SentinelSight',d:'Construction safety monitoring with scene classification, PPE detection and segmentation (88% accuracy, 0.779 mAP@50).',g:['YOLOv8','EfficientNetB0','Flask']},
+  {c:'AI/ML',t:'Brain MRI Analysis',d:'MRI classification, tumor detection and segmentation with visual model inference.',g:['MobileNetV2','YOLOv8','Streamlit']},
+  {c:'AI/ML',t:'AI Fashion Recommender',d:'Image-based outfit recommendation using ResNet50 and k-NN on 44K+ fashion images.',g:['ResNet50','k-NN','Python']},
+  {c:'Systems',t:'Trek: Mini Git',d:'CLI version control with commits, branching, merging, undo/redo and HEAD tracking.',g:['Python','DSA']},
+  {c:'Systems',t:'Graph Database (Neo4j-inspired)',d:'Custom graph database supporting nodes, relationships and Cypher-style queries.',g:['Python','Graphs']},
+  {c:'Systems',t:'HR Management System',d:'Secure HRMS with SQL Server backend, CRUD operations and employee record management.',g:['C++','C#','SQL Server']},
+ ];
+const certs = ['Agile Project Management (PMI)','Predictive Project Management (PMI)','MongoDB Tutorial','Intro to Databases & SQL'];
+const awards = ['IT Quiz Competition, ITEC 2024','AI & Computer Vision Workshop, Tech Nexus'];
+
+/* ---------- 2. DOM BUILD ---------- */
+const $=id=>document.getElementById(id);
+$('name').innerHTML=[...'Tayyba Aftab'].map(c=>c===' '?' ':`<span class="ltr">${c}</span>`).join('');
+$('bars').innerHTML='<div class="grp">Proficiency</div>'+bars.map(([n,v])=>
+  `<div class="bar"><div class="t"><span>${n}</span><span>${v}%</span></div><div class="l"><i data-w="${v}"></i></div></div>`).join('');
+$('skillbox').innerHTML=Object.entries(skills).map(([g,l])=>
+  `<div class="grp">${g}</div><div class="chips">${l.map(s=>`<span class="chip">${s}</span>`).join('')}</div>`).join('');
+$('marq').innerHTML=[...marquee,...marquee].map(s=>`<span>${s}</span>`).join('');
+$('services-grid').innerHTML=services.map(([i,t,d])=>
+  `<div class="card rv"><div class="ic">${i}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
+$('certs').innerHTML=certs.map(s=>`<span class="chip">🏅 ${s}</span>`).join('');
+$('awards').innerHTML=awards.map(s=>`<span class="chip">🏆 ${s}</span>`).join('');
+
+// project cards + filter
+const cats=['All','Flutter','AI/ML','Systems'];
+$('tabs').innerHTML=cats.map((c,i)=>`<button class="tab ${i?'':'on'}" data-c="${c}">${c}</button>`).join('');
+$('projects').innerHTML=projects.map(p=>
+  `<div class="card rv" data-c="${p.c}"><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.g.map(x=>`<i>${x}</i>`).join('')}</div></div>`).join('');
+$('tabs').addEventListener('click',e=>{
+  const b=e.target.closest('.tab'); if(!b) return;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===b));
+  document.querySelectorAll('#projects .card').forEach(c=>{
+    c.style.display=(b.dataset.c==='All'||c.dataset.c===b.dataset.c)?'':'none';
+  });
+});
+
+// 3D tilt on every card
+document.querySelectorAll('.card').forEach(c=>{
+  c.addEventListener('pointermove',e=>{
+    const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform=`rotateY(${x*16}deg) rotateX(${-y*16}deg) translateZ(10px)`;
+  });
+  c.addEventListener('pointerleave',()=>c.style.transform='');
+});
+
+// typing effect
+let wi=0,ci=0,del=false;
+(function type(){
+  const w=typedWords[wi]; $('typed').textContent=w.slice(0,ci);
+  ci+=del?-1:1;
+  if(!del&&ci>w.length+8){del=true}
+  if(del&&ci<0){del=false;wi=(wi+1)%typedWords.length;ci=0}
+  setTimeout(type,del?35:85);
+})();
+
+// reveal, bars and counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return;
+  const el=e.target; el.classList.add('on');
+  el.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');
+  el.querySelectorAll('[data-n]').forEach(n=>{
+    const to=+n.dataset.n; let v=0; const s=setInterval(()=>{v++;n.textContent=v;if(v>=to)clearInterval(s)},80);
+    delete n.dataset.n;
+  });
+}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* ---------- 3. PARTICLES ---------- */
+const renderer=new THREE.WebGLRenderer({canvas:$('bg'),antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(innerWidth,innerHeight);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,100); cam.position.z=9;
+
+const N=innerWidth<700?800:1800;
+const base=new Float32Array(N*3),pos=new Float32Array(N*3),vel=new Float32Array(N*3);
+for(let i=0;i<N;i++){base[i*3]=(Math.random()-.5)*28;base[i*3+1]=(Math.random()-.5)*18;base[i*3+2]=(Math.random()-.5)*14}
+pos.set(base);
+const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const pts=new THREE.Points(geo,new THREE.PointsMaterial({color:0xffb08a,size:.05,transparent:true,opacity:.85}));
+scene.add(pts);
+
+const mouse=new THREE.Vector2(),ray=new THREE.Raycaster(),plane=new THREE.Plane(new THREE.Vector3(0,0,1),0),hit=new THREE.Vector3(999,999,0);
+addEventListener('pointermove',e=>{
+  mouse.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);
+  ray.setFromCamera(mouse,cam); ray.ray.intersectPlane(plane,hit);
+  $('glow').style.left=e.clientX+'px'; $('glow').style.top=e.clientY+'px';
+});
+let scrollT=0;
+addEventListener('scroll',()=>{
+  scrollT=scrollY/(document.body.scrollHeight-innerHeight||1);
+  $('bar').style.width=scrollT*100+'%';
+});
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+
+const col=new THREE.Color(),clock=new THREE.Clock();
+(function loop(){
+  const t=clock.getElapsedTime();
+  col.setHSL(.06+scrollT*.6,.85,.72); pts.material.color.copy(col);
+  for(let i=0;i<N;i++){
+    const ix=i*3,dx=pos[ix]-hit.x,dy=pos[ix+1]-hit.y,d2=dx*dx+dy*dy;
+    if(d2<5){const f=(5-d2)*.012;vel[ix]+=dx*f;vel[ix+1]+=dy*f}
+    for(let k=0;k<3;k++){vel[ix+k]+=(base[ix+k]-pos[ix+k])*.012;vel[ix+k]*=.9;pos[ix+k]+=vel[ix+k]}
+  }
+  geo.attributes.position.needsUpdate=true;
+  pts.rotation.y=t*.02+scrollT*1.5;
+  renderer.render(scene,cam);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
